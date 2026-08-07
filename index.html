@@ -29,7 +29,7 @@
     }
 
     * { box-sizing: border-box; }
-    html, body { height: 100%; }
+    html, body { height: 100%; min-height: 100%; }
     body {
       margin: 0;
       font-family: Inter, Aptos, "Segoe UI", Arial, sans-serif;
@@ -42,10 +42,12 @@
     }
 
     .page {
+      width: 100%;
       height: 100vh;
-      min-height: 680px;
+      height: 100dvh;
+      min-height: 0;
       display: grid;
-      grid-template-rows: 78px minmax(0, 1fr);
+      grid-template-rows: clamp(62px, 8.5dvh, 78px) minmax(0, 1fr);
     }
 
     .topbar {
@@ -129,10 +131,10 @@
 
     main {
       min-height: 0;
-      padding: 22px 30px 24px;
+      padding: clamp(14px, 2.35dvh, 22px) 30px clamp(14px, 2.55dvh, 24px);
       display: grid;
-      grid-template-rows: minmax(0, 1.64fr) minmax(0, .82fr);
-      gap: 18px;
+      grid-template-rows: minmax(0, 1.58fr) minmax(0, .82fr);
+      gap: clamp(12px, 1.9dvh, 18px);
     }
 
     .hero-grid {
@@ -147,7 +149,7 @@
       min-height: 0;
       display: grid;
       grid-template-rows: auto minmax(0, 1fr);
-      gap: 13px;
+      gap: clamp(8px, 1.4dvh, 13px);
     }
 
     .hero-copy {
@@ -584,34 +586,94 @@
       border: 0;
     }
 
-    @media (max-height: 820px) and (min-width: 900px) {
-      .page { grid-template-rows: 68px minmax(0,1fr); min-height: 620px; }
+    /* Laptop-height mode: keeps the complete experience inside the visible browser viewport. */
+    @media (max-height: 920px) and (min-width: 1051px) {
+      .page { grid-template-rows: 66px minmax(0,1fr); min-height: 0; }
       .topbar { padding: 0 26px; }
       .tech-logo { width: 232px; }
+      .context .eyebrow { font-size: 9px; margin-bottom: 4px; }
       .context .title { font-size: 13px; }
-      main { padding: 16px 24px 18px; gap: 14px; grid-template-rows: minmax(0,1.58fr) minmax(0,.82fr); }
+      .platform-icons img { width: 29px; height: 29px; }
+      .platform-icons img.sharepoint { width: 31px; height: 31px; }
+      main { padding: 14px 24px 16px; gap: 12px; grid-template-rows: minmax(0,1.52fr) minmax(0,.82fr); }
       .hero-grid { gap: 20px; }
-      .hero-copy h1 { font-size: 28px; }
-      .hero-copy .sub { font-size: 11.5px; margin-top: 4px; }
-      .carousel-shell { padding: 20px 22px 18px; }
-      .slide-icon { width: 48px; height: 48px; border-radius: 15px; margin-bottom: 13px; }
-      .slide h2 { font-size: 25px; margin-bottom: 9px; }
-      .slide p { font-size: 12.5px; line-height: 1.45; }
-      .mini-pills { margin-top: 12px; }
+      .video-side { gap: 8px; }
+      .hero-copy .kicker, .section-kicker { margin-bottom: 4px; font-size: 9px; }
+      .hero-copy h1 { font-size: clamp(26px, 2.05vw, 34px); }
+      .hero-copy .sub { font-size: 11.5px; margin-top: 4px; line-height: 1.38; }
+      .demo-tag { padding: 7px 10px; font-size: 8.8px; }
+      .carousel-shell { padding: 18px 22px 16px; }
+      .slide-icon { width: 46px; height: 46px; border-radius: 14px; margin-bottom: 11px; }
+      .slide-num { font-size: 13px; margin-bottom: 6px; }
+      .slide h2 { font-size: clamp(23px, 1.8vw, 28px); margin-bottom: 8px; }
+      .slide p { font-size: 12.2px; line-height: 1.42; }
+      .mini-pills { margin-top: 10px; gap: 6px; }
+      .mini-pills span { padding: 6px 8px; font-size: 9px; }
+      .carousel-nav { padding-top: 10px; }
       .bottom-panel { border-radius: 22px; }
-      .comparison, .proceed { padding-top: 14px; padding-bottom: 12px; }
-      .section-head h3, .proceed h3 { font-size: 15px; }
-      .compare-label { font-size: 10px; }
-      .compare-item { font-size: 11.8px; line-height: 1.26; padding: 7px 9px; }
-      .needs { gap: 10px; }
-      .needs li { font-size: 12.2px; line-height: 1.34; grid-template-columns: 27px minmax(0,1fr); gap: 10px; }
-      .need-num { width: 27px; height: 27px; }
-      .section-head .note, .proceed .intro { font-size: 10.2px; }
+      .comparison { padding: 13px 20px 12px; gap: 8px; }
+      .proceed { padding: 13px 18px 12px; gap: 8px; }
+      .section-head h3, .proceed h3 { font-size: 14px; }
+      .compare-grid { gap: 9px; }
+      .compare-column { gap: 5px; }
+      .compare-label { font-size: 9.5px; }
+      .compare-item { font-size: 11.6px; line-height: 1.22; padding: 6px 9px; }
+      .compare-arrow { gap: 5px; }
+      .needs { gap: 8px; }
+      .needs li { font-size: 11.9px; line-height: 1.28; grid-template-columns: 26px minmax(0,1fr); gap: 9px; }
+      .need-num { width: 26px; height: 26px; border-radius: 8px; }
+      .section-head .note, .proceed .intro { font-size: 9.8px; }
+    }
+
+    /* Extra-compact desktop mode for short browser windows such as 1366x768 laptops. */
+    @media (max-height: 760px) and (min-width: 1051px) {
+      .page { grid-template-rows: 58px minmax(0,1fr); }
+      .topbar { padding: 0 20px; }
+      .tech-logo { width: 205px; }
+      .divider { height: 28px; }
+      .context .eyebrow { font-size: 8px; letter-spacing: 1.8px; }
+      .context .title { font-size: 12px; }
+      .platform-copy { font-size: 8px; }
+      .platform-icons { gap: 7px; }
+      .platform-icons img { width: 26px; height: 26px; }
+      .platform-icons img.sharepoint { width: 28px; height: 28px; }
+      main { padding: 10px 18px 11px; gap: 9px; grid-template-rows: minmax(0,1.46fr) minmax(0,.82fr); }
+      .hero-grid { gap: 15px; }
+      .hero-copy .kicker { font-size: 8px; letter-spacing: 1.8px; }
+      .hero-copy h1 { font-size: 24px; }
+      .hero-copy .sub { font-size: 10.4px; }
+      .demo-tag { padding: 6px 9px; font-size: 8px; }
+      .carousel-shell { padding: 14px 17px 12px; border-radius: 22px; }
+      .carousel-top .label { font-size: 8.5px; }
+      .count { font-size: 9px; }
+      .slide-icon { width: 40px; height: 40px; border-radius: 12px; margin-bottom: 8px; }
+      .slide-icon svg { width: 22px; height: 22px; }
+      .slide-num { font-size: 11px; margin-bottom: 4px; }
+      .slide h2 { font-size: 21px; margin-bottom: 6px; }
+      .slide p { font-size: 10.7px; line-height: 1.34; }
+      .mini-pills { margin-top: 8px; }
+      .mini-pills span { padding: 5px 7px; font-size: 8.2px; }
+      .carousel-nav { padding-top: 8px; }
+      .arrow { width: 29px; height: 29px; font-size: 16px; }
+      .comparison { padding: 10px 15px 9px; gap: 6px; }
+      .proceed { padding: 10px 14px 9px; gap: 6px; }
+      .section-head h3, .proceed h3 { font-size: 12.5px; }
+      .section-head .note, .proceed .intro { font-size: 8.8px; }
+      .compare-grid { gap: 7px; grid-template-columns: 1fr 26px 1fr; }
+      .compare-column { gap: 4px; }
+      .compare-label { font-size: 8.5px; }
+      .compare-item { font-size: 10.3px; line-height: 1.18; padding: 5px 7px; border-radius: 9px; }
+      .compare-item::before { width: 5px; height: 5px; }
+      .compare-arrow { grid-template-rows: 14px repeat(4,1fr); gap: 4px; }
+      .compare-arrow span { font-size: 13px; }
+      .needs { gap: 6px; }
+      .needs li { font-size: 10.5px; line-height: 1.22; grid-template-columns: 23px minmax(0,1fr); gap: 8px; }
+      .need-num { width: 23px; height: 23px; font-size: 9.5px; }
     }
 
     @media (max-width: 1050px) {
       body { overflow: auto; }
-      .page { height: auto; min-height: 100vh; }
+      .page { height: auto; min-height: 100dvh; }
       main { grid-template-rows: auto auto; }
       .hero-grid, .bottom-panel { grid-template-columns: 1fr; }
       .video-frame { aspect-ratio: 16 / 9; }
